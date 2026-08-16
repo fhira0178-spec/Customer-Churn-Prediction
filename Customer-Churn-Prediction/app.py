@@ -1,11 +1,13 @@
 import streamlit as st
 import pandas as pd
 import joblib
+from pathlib import Path
 
 st.set_page_config(page_title="Customer Churn Prediction", page_icon="📊")
 
 # Load trained model
-model = joblib.load("model.pkl")
+model_path = Path(__file__).parent / "model.pkl"
+model = joblib.load(model_path)
 
 st.title("📊 Customer Churn Prediction")
 st.write("Enter customer information to predict whether the customer is likely to churn.")
